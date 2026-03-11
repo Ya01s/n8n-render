@@ -4,7 +4,7 @@ USER root
 
 WORKDIR /app
 
-COPY package.json .
+COPY package*.json ./
 RUN npm ci
 
 COPY index.js .
@@ -17,7 +17,9 @@ ENV GENERIC_TIMEZONE=Asia/Kolkata
 ENV N8N_BASIC_AUTH_ACTIVE=true
 ENV N8N_BASIC_AUTH_USER=admin
 ENV N8N_BASIC_AUTH_PASSWORD=strongpassword
+ENV PORT=3000
 
 EXPOSE 5678
+EXPOSE 3000
 
 CMD [ "sh", "-c", 'node index.js & n8n' ]

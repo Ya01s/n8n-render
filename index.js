@@ -4,18 +4,19 @@ const cron = require('node-cron');
 
 const app = express();
 
-const SELF_URL = process.env.SELF_URL || 'http://localhost:5678';
+const PORT = process.env.PORT || 3000;
+const SELF_URL = process.env.SELF_URL || `http://localhost:${PORT}`;
 
 let lastPing = null;
 
-app.get('/ping', (req,res) => {
+app.get('/ping', (req, res) => {
     res.json({
         service: 'n8n',
         status: 'alive',
         lastPing,
         time: new Date()
-    })
-})
+    });
+});
 
 cron.schedule('*/14 * * * *', async () => {
     try {
@@ -24,12 +25,12 @@ cron.schedule('*/14 * * * *', async () => {
 
         console.log("Ping Success", lastPing);
     }
-    catch (err){
+    catch (err) {
         console.error("Ping Failed", err.message);
     }
-})
+});
 
 
-app.listen(prompt, () => {
-    console.log(`Server is running on port ${prompt}`); 
-})
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
