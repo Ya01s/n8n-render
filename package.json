@@ -1,0 +1,25 @@
+{
+  "name": "n8n",
+  "version": "1.0.0",
+  "description": "N8N custom configuration for render",
+  "homepage": "https://github.com/CR-8/n8n-render#readme",
+  "bugs": {
+    "url": "https://github.com/CR-8/n8n-render/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CR-8/n8n-render.git"
+  },
+  "license": "ISC",
+  "author": "CR-8",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.13.6",
+    "express": "^5.2.1",
+    "node-cron": "^4.2.1"
+  }
+}
