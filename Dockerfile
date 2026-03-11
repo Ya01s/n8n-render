@@ -14,4 +14,4 @@ ENV GENERIC_TIMEZONE=Asia/Kolkata
 EXPOSE 5678
 EXPOSE 3000
 
-CMD node index.js & n8n
+CMD ["sh", "-c", "node index.js & n8n"]
